@@ -127,3 +127,31 @@ const observer = new IntersectionObserver((entries, observer) => {
 elementsToAnimate.forEach(element => {
     observer.observe(element);
 });
+
+
+// ---------------------- FORMULÁRIO AJAX ----------------------
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("contactForm");
+    if (!form) return;
+
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const data = new FormData(form);
+
+        try {
+            await fetch("https://script.google.com/macros/s/AKfycbzjBsKZBWqVUP2RA1wFgwnC13b6TsJwolH_96EgtF3DVk-HH23uFwSd78DiUbAwH-BeNQ/exec", {
+                method: "POST",
+                body: data
+            });
+
+            alert("Mensagem enviada com sucesso!");
+            form.reset();
+
+        } catch (error) {
+            console.error("Erro:", error);
+            alert("Erro ao enviar. Tente novamente.");
+        }
+    });
+});
