@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { BRAND, STRATEGY_PILLARS } from '../data/content';
+import { DiamondDivider } from './BrandElements';
 
 const AUTO_SWITCH_MS = 5000;
 
@@ -10,7 +11,6 @@ export function StrategyPillars() {
   const [isInView, setIsInView] = useState(false);
   const sectionRef = useRef(null);
 
-  // Só alterna automaticamente quando a seção está visível na tela
   useEffect(() => {
     const node = sectionRef.current;
     if (!node || !('IntersectionObserver' in window)) {
@@ -27,7 +27,6 @@ export function StrategyPillars() {
     return () => observer.disconnect();
   }, []);
 
-  // Autoplay respeitando prefers-reduced-motion e parando ao clique do usuário
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!isAutoPlaying || !isInView || prefersReduced) return;
@@ -45,10 +44,14 @@ export function StrategyPillars() {
   };
 
   return (
-    <section id="importancia" className="section" ref={sectionRef}>
+    <section id="importancia" className="section section-graphite" ref={sectionRef}>
       <div className="container">
         <span className="section-eyebrow animate-on-scroll">Nosso jeito de criar</span>
         <h2 className="animate-on-scroll">Por que o conteúdo autêntico conecta tanto</h2>
+        <p className="section-script-sub section-script-sub-light animate-on-scroll">
+          estratégia, verdade e constância
+        </p>
+        <DiamondDivider light />
 
         {/* Abas interativas (visíveis no tablet/celular) */}
         <div
@@ -82,7 +85,7 @@ export function StrategyPillars() {
           })}
         </div>
 
-        {/* Cards: 3 colunas no desktop | 1 card completo por aba no mobile */}
+        {/* Cards: 3 colunas no desktop | 1 card completo por aba no tablet/mobile */}
         <div className="venn-diagram animate-on-scroll">
           {STRATEGY_PILLARS.map((pillar, idx) => {
             const isActive = activeIndex === idx;
@@ -113,7 +116,7 @@ export function StrategyPillars() {
         <span className="signature animate-on-scroll">{BRAND.handle}</span>
       </div>
 
-      <a href="#producao" className="next-section-arrow" aria-label="Rolar para o portfólio de vídeos">
+      <a href="#producao" className="next-section-arrow next-arrow-light" aria-label="Rolar para o portfólio de vídeos">
         <ArrowDown size={20} aria-hidden="true" />
       </a>
     </section>

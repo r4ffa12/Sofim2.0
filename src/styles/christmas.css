@@ -10,32 +10,30 @@
   --xmas-champagne: #f6dfad;
 }
 
-/* --- Gorrinho delicado na logo SofiM. --- */
-.christmas-mode #main-header {
-  padding-top: 22px;
+.christmas-mode {
+  --header-height: 76px;
 }
 
-.christmas-mode #main-header.scrolled {
-  padding-top: 16px;
+/* --- Gorrinho delicado e luzinhas acoplados ao Header (escondem junto no scroll) --- */
+.christmas-mode #main-header {
+  padding-top: 10px;
 }
 
 .xmas-logo-hat {
   position: absolute;
-  top: -10px;
+  top: -11px;
   left: -8px;
   transform: rotate(-16deg);
   pointer-events: none;
-  filter: drop-shadow(0 2px 4px rgba(92, 66, 48, 0.2));
+  filter: drop-shadow(0 2px 4px rgba(86, 64, 47, 0.2));
 }
 
-/* --- Varal de luzinhas quentes preso no topo da página --- */
 .xmas-garland {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 22px;
-  z-index: 1050;
+  height: 20px;
   pointer-events: none;
   overflow: hidden;
 }
@@ -45,12 +43,12 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 3px;
+  height: 2px;
   background: linear-gradient(
     90deg,
-    rgba(92, 66, 48, 0.25),
-    rgba(200, 155, 84, 0.55),
-    rgba(92, 66, 48, 0.25)
+    rgba(86, 64, 47, 0.25),
+    rgba(200, 155, 84, 0.6),
+    rgba(86, 64, 47, 0.25)
   );
 }
 
@@ -63,8 +61,8 @@
 }
 
 .xmas-bulb {
-  width: 8px;
-  height: 11px;
+  width: 7px;
+  height: 10px;
   border-radius: 50% 50% 60% 60%;
   margin-top: 2px;
   position: relative;
@@ -74,12 +72,12 @@
 .xmas-bulb::before {
   content: '';
   position: absolute;
-  top: -3px;
+  top: -2px;
   left: 50%;
   transform: translateX(-50%);
   width: 4px;
   height: 3px;
-  background: #5c4230;
+  background: #56402f;
   border-radius: 1px;
 }
 
@@ -115,19 +113,18 @@
   }
 }
 
-/* --- Faixa Editorial de Fim de Ano --- */
+/* --- Faixa Editorial de Fim de Ano (colada exatamente na base do header, 0px de fenda) --- */
 .xmas-ribbon {
   position: relative;
   z-index: 900;
-  margin-top: 82px;
+  margin-top: var(--header-height);
   background: linear-gradient(90deg, var(--xmas-pine) 0%, #3a6849 50%, var(--xmas-pine) 100%);
-  color: #fdf7ee;
+  color: #f7f5f1;
   border-bottom: 1px solid rgba(200, 155, 84, 0.45);
 }
 
 .xmas-ribbon-inner {
-  width: 90%;
-  max-width: 1200px;
+  width: min(90%, 1200px);
   margin: 0 auto;
   padding: 10px 0;
   display: flex;
@@ -136,7 +133,7 @@
   flex-wrap: wrap;
   gap: 8px 18px;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
 }
 
 .xmas-ribbon-text {
@@ -144,7 +141,7 @@
   align-items: center;
   gap: 8px;
   font-weight: 500;
-  color: #fdf7ee;
+  color: #f7f5f1;
 }
 
 .xmas-ribbon-text svg {
@@ -157,39 +154,39 @@
   align-items: center;
   padding: 4px 14px;
   border-radius: 999px;
-  background-color: rgba(253, 247, 238, 0.16);
+  background-color: rgba(247, 245, 241, 0.16);
   border: 1px solid rgba(246, 223, 173, 0.55);
   color: #fff;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
 .xmas-ribbon-cta:hover {
-  background-color: rgba(253, 247, 238, 0.28);
+  background-color: rgba(247, 245, 241, 0.28);
   color: #fff;
   transform: translateY(-1px);
 }
 
-/* Ajusta padding do Hero quando a faixa natalina está ativa */
-.christmas-mode #hero {
-  padding-top: 72px;
-  min-height: calc(94vh - 44px);
+/* Quando a faixa existe, o Hero não precisa compensar --header-height de novo */
+.christmas-mode #hero.hero-brand-2027 {
+  padding-top: 48px;
+  min-height: calc(92vh - 44px);
 }
 
-/* Toque dourado sutil nos destaques e rodapé */
+/* Toques festivos harmônicos com a identidade 2027 */
 .christmas-mode .badge {
   background: linear-gradient(135deg, var(--xmas-berry) 0%, #7c2121 100%);
 }
 
 .christmas-mode .hero-pillar-icon {
-  background-color: rgba(45, 90, 61, 0.1);
-  color: var(--xmas-pine);
-  border-color: rgba(45, 90, 61, 0.2);
+  background-color: rgba(230, 216, 199, 0.18);
+  color: var(--xmas-champagne);
+  border-color: rgba(246, 223, 173, 0.4);
 }
 
 .christmas-mode #main-footer {
-  background: linear-gradient(180deg, #4b3526 0%, #3a291d 100%);
+  background: linear-gradient(180deg, #3a3836 0%, #2b2927 100%);
   border-top: 3px solid var(--xmas-gold);
 }
 
@@ -227,12 +224,12 @@
 
 /* Responsividade Natalina */
 @media (max-width: 767px) {
-  .xmas-ribbon {
-    margin-top: 76px;
+  .christmas-mode {
+    --header-height: 70px;
   }
 
   .xmas-ribbon-inner {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     padding: 9px 0;
   }
 
@@ -240,8 +237,8 @@
     display: none;
   }
 
-  .christmas-mode #hero {
-    padding-top: 56px;
+  .christmas-mode #hero.hero-brand-2027 {
+    padding-top: 34px;
   }
 }
 

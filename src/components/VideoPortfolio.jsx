@@ -3,7 +3,7 @@ import { REELS_PORTFOLIO } from '../data/content';
 
 export function VideoPortfolio({ onSelectService }) {
   return (
-    <section id="producao" className="section">
+    <section id="producao" className="section pattern-bg">
       <div className="container">
         <span className="section-eyebrow animate-on-scroll">Portfólio em movimento</span>
         <h2 className="animate-on-scroll">Produção e Edição de Vídeos</h2>

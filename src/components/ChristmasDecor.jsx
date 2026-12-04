@@ -31,6 +31,25 @@ const LIGHT_BULBS = [
   { color: 'pine', delay: '0.5s' },
 ];
 
+export function ChristmasGarland() {
+  if (!CHRISTMAS_THEME.enabled) return null;
+
+  return (
+    <div className="xmas-garland" aria-hidden="true">
+      <div className="xmas-garland-wire" />
+      <ul className="xmas-lights">
+        {LIGHT_BULBS.map((bulb, idx) => (
+          <li
+            key={idx}
+            className={`xmas-bulb xmas-bulb-${bulb.color}`}
+            style={{ animationDelay: bulb.delay }}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function ChristmasDecor({ onSelectService }) {
   if (!CHRISTMAS_THEME.enabled) return null;
 
@@ -53,20 +72,6 @@ export function ChristmasDecor({ onSelectService }) {
             ❄
           </span>
         ))}
-      </div>
-
-      {/* Varal delicado de luzinhas mornas no topo */}
-      <div className="xmas-garland" aria-hidden="true">
-        <div className="xmas-garland-wire" />
-        <ul className="xmas-lights">
-          {LIGHT_BULBS.map((bulb, idx) => (
-            <li
-              key={idx}
-              className={`xmas-bulb xmas-bulb-${bulb.color}`}
-              style={{ animationDelay: bulb.delay }}
-            />
-          ))}
-        </ul>
       </div>
 
       {/* Faixa editorial de Agenda de Fim de Ano */}

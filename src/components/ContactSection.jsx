@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Instagram, Mail, MessageCircle, Send } from 'lucide-react';
 import { BRAND, SERVICE_OPTIONS, buildWhatsAppUrl } from '../data/content';
+import { BrandFeather, DiamondDivider } from './BrandElements';
 
 function formatPhone(value) {
   const digits = value.replace(/\D/g, '').slice(0, 11);
@@ -107,145 +108,167 @@ export function ContactSection({ selectedService, onServiceChange, focusSignal }
   );
 
   return (
-    <section id="contato" className="section">
-      <div className="container contato-container">
-        <div className="contato-image-col animate-on-scroll image-slide-left">
-          <img
-            src="/imagem/sofim-fundadoras.jpg"
-            alt="Sofia e Maria sorrindo juntas — fundadoras da SofiM Social Media"
-            width="800"
-            height="1200"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+    <section id="contato" className="section pattern-bg">
+      <BrandFeather className="feather-contact" />
 
-        <div className="contato-text-col animate-on-scroll">
-          <span className="section-eyebrow">Sem robôs nem burocracia</span>
-          <h2>
-            Vamos conversar sobre o <strong>seu projeto?</strong>
-          </h2>
-          <p className="contato-lead">
-            Escolha se prefere chamar a Maria, a Sofia ou mandar uma mensagem aqui pelo formulário:
-          </p>
+      <div className="container">
+        <div className="contato-airy-grid animate-on-scroll">
+          {/* Coluna Esquerda: Arco Editorial + Grid 2x2 de Canais Leves */}
+          <div className="contato-left-col">
+            <div className="contato-arch-clean">
+              <img
+                src="/imagem/sofim-fundadoras.jpg"
+                alt="Sofia e Maria sorrindo juntas — fundadoras da SofiM Social Media"
+                width="800"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
 
-          <p className="contact-link">
-            <a href={mariaUrl} target="_blank" rel="noopener noreferrer">
-              <strong>
-                <MessageCircle size={16} aria-hidden="true" /> WhatsApp da Maria
-              </strong>
-              <span>{BRAND.contacts.maria.phoneDisplay}</span>
-            </a>
-          </p>
+            <div className="contato-channels-light">
+              <a
+                href={mariaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="channel-card-light"
+              >
+                <span className="channel-icon-light" aria-hidden="true">
+                  <MessageCircle size={17} />
+                </span>
+                <span className="channel-info-light">
+                  <strong>WhatsApp Maria</strong>
+                  <span>(73) 98151-0026</span>
+                </span>
+              </a>
 
-          <p className="contact-link">
-            <a href={sofiaUrl} target="_blank" rel="noopener noreferrer">
-              <strong>
-                <MessageCircle size={16} aria-hidden="true" /> WhatsApp da Sofia
-              </strong>
-              <span>{BRAND.contacts.sofia.phoneDisplay}</span>
-            </a>
-          </p>
+              <a
+                href={sofiaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="channel-card-light"
+              >
+                <span className="channel-icon-light" aria-hidden="true">
+                  <MessageCircle size={17} />
+                </span>
+                <span className="channel-info-light">
+                  <strong>WhatsApp Sofia</strong>
+                  <span>(73) 99821-4238</span>
+                </span>
+              </a>
 
-          <p className="contact-link">
-            <a href={`mailto:${BRAND.email}`}>
-              <strong>
-                <Mail size={16} aria-hidden="true" /> E-mail
-              </strong>
-              <span>{BRAND.email}</span>
-            </a>
-          </p>
+              <a
+                href={BRAND.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="channel-card-light"
+              >
+                <span className="channel-icon-light" aria-hidden="true">
+                  <Instagram size={17} />
+                </span>
+                <span className="channel-info-light">
+                  <strong>Instagram</strong>
+                  <span>{BRAND.handle}</span>
+                </span>
+              </a>
 
-          <p className="contact-link">
-            <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer">
-              <strong>
-                <Instagram size={16} aria-hidden="true" /> Instagram
-              </strong>
-              <span>{BRAND.handle}</span>
-            </a>
-          </p>
-        </div>
-
-        <form id="contactForm" className="form-contato" onSubmit={handleSubmit} noValidate>
-          <h3>Manda um oi pra gente</h3>
-
-          <div className="form-group">
-            <label htmlFor="nome">Seu nome</label>
-            <input
-              ref={nomeInputRef}
-              id="nome"
-              type="text"
-              name="nome"
-              value={nome}
-              onChange={(e) => setNome(e.target.value)}
-              placeholder="Como podemos te chamar?"
-              autoComplete="name"
-              required
-            />
+              <a href={`mailto:${BRAND.email}`} className="channel-card-light">
+                <span className="channel-icon-light" aria-hidden="true">
+                  <Mail size={17} />
+                </span>
+                <span className="channel-info-light">
+                  <strong>E-mail</strong>
+                  <span>{BRAND.email}</span>
+                </span>
+              </a>
+            </div>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="email">Seu melhor e-mail</label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="voce@email.com"
-              autoComplete="email"
-              required
-            />
-          </div>
+          {/* Coluna Direita: Card Off-White Limpo com Cabeçalho + Formulário */}
+          <form id="contactForm" className="contato-form-card" onSubmit={handleSubmit} noValidate>
+            <span className="section-eyebrow">Sem robôs nem burocracia</span>
+            <h2>Vamos falar sobre a sua marca</h2>
+            <p className="contato-form-script">atendimento direto com a Maria e a Sofia</p>
+            <DiamondDivider className="divider-left contato-form-divider" />
 
-          <div className="form-group">
-            <label htmlFor="telefone">WhatsApp / Telefone</label>
-            <input
-              id="telefone"
-              type="tel"
-              name="telefone"
-              value={telefone}
-              onChange={(e) => setTelefone(formatPhone(e.target.value))}
-              placeholder="(73) 99999-9999"
-              autoComplete="tel"
-              required
-            />
-          </div>
+            <div className="form-group">
+              <label htmlFor="nome">Seu nome</label>
+              <input
+                ref={nomeInputRef}
+                id="nome"
+                type="text"
+                name="nome"
+                value={nome}
+                onChange={(e) => setNome(e.target.value)}
+                placeholder="Como podemos te chamar?"
+                autoComplete="name"
+                required
+              />
+            </div>
 
-          <div className="form-group">
-            <label htmlFor="interesse">Como podemos te ajudar?</label>
-            <select
-              id="interesse"
-              name="interesse"
-              value={selectedService}
-              onChange={(e) => onServiceChange(e.target.value)}
+            <div className="form-group">
+              <label htmlFor="email">Seu melhor e-mail</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="voce@email.com"
+                autoComplete="email"
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="telefone">WhatsApp / Telefone</label>
+              <input
+                id="telefone"
+                type="tel"
+                name="telefone"
+                value={telefone}
+                onChange={(e) => setTelefone(formatPhone(e.target.value))}
+                placeholder="(73) 99999-9999"
+                autoComplete="tel"
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="interesse">Como podemos te ajudar?</label>
+              <select
+                id="interesse"
+                name="interesse"
+                value={selectedService}
+                onChange={(e) => onServiceChange(e.target.value)}
+              >
+                {SERVICE_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button type="submit" className="btn" disabled={submitting}>
+              <Send size={15} aria-hidden="true" />
+              {submitting ? 'Enviando...' : 'Quero conversar com vocês'}
+            </button>
+
+            <p
+              id="form-status"
+              className={`form-status ${status.type}`.trim()}
+              role="status"
+              aria-live="polite"
             >
-              {SERVICE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
+              {status.message}
+            </p>
 
-          <button type="submit" className="btn" disabled={submitting}>
-            <Send size={16} aria-hidden="true" />
-            {submitting ? 'Enviando...' : 'Quero conversar com vocês'}
-          </button>
-
-          <p
-            id="form-status"
-            className={`form-status ${status.type}`.trim()}
-            role="status"
-            aria-live="polite"
-          >
-            {status.message}
-          </p>
-
-          <p className="privacidade">
-            Seus dados ficam só com a gente. Respondemos rapidinho!
-          </p>
-        </form>
+            <p className="privacidade">
+              Seus dados ficam só com a gente. Respondemos rapidinho!
+            </p>
+          </form>
+        </div>
       </div>
     </section>
   );

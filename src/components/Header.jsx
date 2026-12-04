@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/content';
-import { ChristmasLogoHat } from './ChristmasDecor';
+import { ChristmasGarland, ChristmasLogoHat } from './ChristmasDecor';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -94,6 +94,7 @@ export function Header() {
       id="main-header"
       className={`${isScrolled ? 'scrolled' : ''} ${isHidden ? 'header-hidden' : ''}`.trim()}
     >
+      <ChristmasGarland />
       <div className="header-container">
         <a href="#hero" className="logo" aria-label="SofiM Social Media — Voltar ao início">
           <span className="logo-brand">

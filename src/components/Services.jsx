@@ -6,6 +6,7 @@ import {
   PACKAGES,
   buildWhatsAppUrl,
 } from '../data/content';
+import { DiamondDivider, FourPointStar } from './BrandElements';
 
 export function Services({ onSelectService }) {
   const calendarWhatsApp = buildWhatsAppUrl(
@@ -18,11 +19,13 @@ export function Services({ onSelectService }) {
       <div className="container gestao-container">
         <span className="section-eyebrow animate-on-scroll">Como podemos caminhar juntas</span>
         <h2 className="animate-on-scroll">Nossos serviços &amp; planos</h2>
+        <DiamondDivider />
 
-        <div className="service-highlight animate-on-scroll">
+        <div className="service-highlight service-highlight-coffee animate-on-scroll">
+          <FourPointStar size={32} className="highlight-deco-star" />
           <div className="highlight-header">
             <h3>{FEATURED_SERVICE.title}</h3>
-            <span className="badge">
+            <span className="badge badge-sand">
               <Sparkles size={13} aria-hidden="true" />
               {FEATURED_SERVICE.badge}
             </span>
@@ -46,7 +49,7 @@ export function Services({ onSelectService }) {
           <div className="highlight-footer">
             <a
               href="#contato"
-              className="btn"
+              className="btn btn-light"
               onClick={() => onSelectService(FEATURED_SERVICE.serviceKey)}
             >
               Quero o Calendário Estratégico
@@ -55,7 +58,7 @@ export function Services({ onSelectService }) {
               href={calendarWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-cta"
+              className="text-cta text-cta-light"
             >
               Tirar dúvidas no WhatsApp <ArrowRight size={16} aria-hidden="true" />
             </a>

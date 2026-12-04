@@ -33,16 +33,78 @@ export function buildWhatsAppUrl(number, message) {
 export const NAV_LINKS = [
   { href: '#hero', label: 'Início' },
   { href: '#quem-somos', label: 'A gente' },
-  { href: '#gestao', label: 'Como ajudamos' },
+  { href: '#moodboard', label: 'Nosso feed' },
+  { href: '#gestao', label: 'Planos' },
   { href: '#producao', label: 'Portfólio' },
-  { href: '#eventos', label: 'Eventos' },
   { href: '#contato', label: 'Vamos conversar', isCta: true },
 ];
 
+export const MANIFESTO_DATA = {
+  eyebrow: 'Nosso Propósito',
+  scriptMark: 'SofiM',
+  sansMark: 'Social Media',
+  text: 'A SofiM nasceu para quem já faz um trabalho de excelência fora das telas e quer ser reconhecido por ele também no digital. Unimos estratégia, criatividade e posicionamento para transformar redes sociais em uma ferramenta real de crescimento, com conteúdos que geram conexão, autoridade e clientes. Cada marca que acompanhamos é tratada com cuidado, do primeiro roteiro ao resultado.',
+};
+
+export const MOODBOARD_POSTS = [
+  {
+    src: '/imagem/brand/mood-1.jpg',
+    alt: 'Bastidores criativos com notebook e café — Momentos do dia a dia que viram conteúdo',
+    topLine: 'Momentos do dia a dia',
+    scriptLine: 'que viram conteúdo',
+    tag: 'Rotina real',
+  },
+  {
+    src: '/imagem/brand/mood-2.jpg',
+    alt: 'Xícara de café espresso — Energia para finalmente gravar conteúdo',
+    topLine: 'Energia para',
+    scriptLine: 'finalmente gravar',
+    tag: 'Criatividade',
+  },
+  {
+    src: '/imagem/brand/mood-3.jpg',
+    alt: 'Sofia e Maria sorrindo juntas no espelho — Bastidores da SofiM',
+    topLine: '5 segredos que não',
+    scriptLine: 'contamos até agora…',
+    tag: 'Nós duas',
+  },
+  {
+    src: '/imagem/brand/mood-4.jpg',
+    alt: 'Sofia em reunião de alinhamento e estratégia pelo Google Meet',
+    topLine: 'Todo mundo passa',
+    scriptLine: 'pelas mesmas dúvidas',
+    tag: 'Briefing',
+  },
+  {
+    src: '/imagem/brand/mood-5.jpg',
+    alt: 'Mesa de trabalho de social media com luminária, vela e caderno de roteiros',
+    topLine: 'Nossos indispensáveis',
+    scriptLine: 'mesa de social media',
+    tag: 'Planejamento',
+  },
+  {
+    src: '/imagem/brand/mood-6.jpg',
+    alt: 'Maria e Sofia refletidas em espelho orgânico — Jornada da SofiM',
+    topLine: 'Se a gente tivesse desistido…',
+    scriptLine: 'não estaríamos aqui',
+    tag: 'Propósito',
+  },
+];
+
+export const CLOSING_BANNER_DATA = {
+  image: '/imagem/brand/cta-pronto.jpg',
+  alt: 'Sofia gravando um bolo de casamento no celular durante cobertura de evento',
+  scriptTitle: 'Pronto para começar?',
+  subtitle: 'Conte pra gente sobre a sua marca — vamos construir seu posicionamento digital de perto.',
+  ctaLabel: 'Falar com a Maria e a Sofia',
+};
+
 export const HERO_DATA = {
-  title: 'A gente transforma o seu Instagram em um perfil vivo, bonito e que gera conexão real',
+  scriptAccent: 'Presença digital com cuidado',
+  titleLine1: 'Excelência fora das telas,',
+  titleLine2: 'reconhecimento também no digital.',
   subtitle:
-    'Sem fórmulas engessadas nem atendimento distante: nós duas pensamos na estratégia, gravamos com você nos bastidores e cuidamos da sua presença digital com carinho, ritmo e constância.',
+    'Unimos estratégia, criatividade e posicionamento para transformar redes sociais em uma ferramenta real de crescimento — feito de perto pela Maria e pela Sofia.',
   primaryCta: 'Conversar com a gente',
   secondaryCta: 'Ver nossos trabalhos',
   highlights: [
@@ -84,7 +146,7 @@ export const FOUNDERS = {
     title: 'Primas, amigas e parceiras de criação',
     paragraphs: [
       'A SofiM não é uma agência distante cheia de intermediários — somos nós duas, Maria e Sofia, colocando a mão na massa junto com você.',
-      'Acreditamos que cada marca tem uma voz própria. Por isso, trabalhamos de perto: entendemos a sua rotina, planejamos com método e criamos conteúdos que têm a sua cara (e não parecem copiados da internet).',
+      'Acreditamos que cada marca tem uma voz própria. Por isso, trabalhamos de perto: entendemos a sua rotina, planejamos com método e criamos conteúdos leves, bonitos e que têm a sua cara.',
     ],
     highlight:
       'Você foca no que ama fazer pelo seu cliente, e a gente cuida para que o seu perfil mostre todo o valor do seu trabalho.',

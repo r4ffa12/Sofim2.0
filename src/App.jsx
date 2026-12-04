@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { BrandManifesto } from './components/BrandManifesto';
 import { AboutUs } from './components/AboutUs';
+import { MoodboardFeed } from './components/MoodboardFeed';
 import { BehindTheScenes } from './components/BehindTheScenes';
 import { Services } from './components/Services';
 import { StrategyPillars } from './components/StrategyPillars';
 import { VideoPortfolio } from './components/VideoPortfolio';
 import { EventCoverage } from './components/EventCoverage';
+import { ClosingBanner } from './components/ClosingBanner';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
@@ -37,12 +40,15 @@ export default function App() {
 
       <main id="conteudo-principal">
         <Hero />
+        <BrandManifesto />
         <AboutUs />
+        <MoodboardFeed />
         <BehindTheScenes />
         <Services onSelectService={handleSelectService} />
         <StrategyPillars />
         <VideoPortfolio onSelectService={handleSelectService} />
         <EventCoverage onSelectService={handleSelectService} />
+        <ClosingBanner />
         <ContactSection
           selectedService={selectedService}
           onServiceChange={setSelectedService}

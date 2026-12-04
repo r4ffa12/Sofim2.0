@@ -60,7 +60,7 @@ export function EventCoverage({ onSelectService }) {
         </div>
       </div>
 
-      <a href="#contato" className="next-section-arrow" aria-label="Rolar para contato">
+      <a href="#pronto" className="next-section-arrow" aria-label="Rolar para começar seu projeto">
         <ArrowDown size={20} aria-hidden="true" />
       </a>
     </section>
