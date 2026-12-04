@@ -14,7 +14,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { ChristmasDecor } from './components/ChristmasDecor';
-import { CHRISTMAS_THEME } from './data/content';
+import { CHRISTMAS_THEME, SITE_FEATURES } from './data/content';
 import { useScrollReveal } from './hooks/useReveal';
 import './styles/christmas.css';
 
@@ -46,8 +46,12 @@ export default function App() {
         <Services onSelectService={handleSelectService} />
         <StrategyPillars />
         <DiagnosticoSofiM onSelecionarPlano={handleSelectService} />
-        <VideoPortfolio onSelectService={handleSelectService} />
-        <EventCoverage onSelectService={handleSelectService} />
+        {SITE_FEATURES.showVideos && (
+          <>
+            <VideoPortfolio onSelectService={handleSelectService} />
+            <EventCoverage onSelectService={handleSelectService} />
+          </>
+        )}
         <ClosingBanner />
         <ContactSection
           selectedService={selectedService}

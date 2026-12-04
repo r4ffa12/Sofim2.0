@@ -130,7 +130,7 @@ export function Services({ onSelectService }) {
           })}
         </div>
 
-        {/* Bloco limpo de Serviços Individuais / Extras com preços */}
+        {/* Bloco limpo de Serviços Individuais / Extras (sem valores expostos) */}
         <div className="extras-box animate-on-scroll">
           <div className="extras-header">
             <div>
@@ -155,7 +155,9 @@ export function Services({ onSelectService }) {
                 onClick={() => onSelectService(item.serviceKey)}
               >
                 <span className="extra-item-name">{item.name}</span>
-                <strong className="extra-item-price">{item.price}</strong>
+                <span className="extra-item-cta">
+                  Consultar <ArrowRight size={14} aria-hidden="true" />
+                </span>
               </a>
             ))}
           </div>

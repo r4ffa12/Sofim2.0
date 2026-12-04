@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowDown } from 'lucide-react';
+import { SITE_FEATURES } from '../data/content';
 import '../styles/diagnostico.css';
 
 const PERGUNTAS = [
@@ -236,7 +237,11 @@ export default function DiagnosticoSofiM({ onSelecionarPlano }) {
         </div>
       </div>
 
-      <a href="#producao" className="next-section-arrow" aria-label="Rolar para portfólio de vídeos">
+      <a
+        href={SITE_FEATURES.showVideos ? '#producao' : '#pronto'}
+        className="next-section-arrow"
+        aria-label={SITE_FEATURES.showVideos ? 'Rolar para portfólio de vídeos' : 'Rolar para começar seu projeto'}
+      >
         <ArrowDown size={19} aria-hidden="true" />
       </a>
     </section>

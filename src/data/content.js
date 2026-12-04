@@ -1,3 +1,7 @@
+export const SITE_FEATURES = {
+  showVideos: false, // Troque para true quando quiser reativar Produção de Vídeos e Cobertura de Eventos
+};
+
 export const CHRISTMAS_THEME = {
   enabled: false, // Troque para true se quiser reativar o tema natalino
   ribbonText: 'Agenda de Natal & Fim de Ano aberta — Garanta seus Reels e coberturas de dezembro',
@@ -33,9 +37,11 @@ export function buildWhatsAppUrl(number, message) {
 export const NAV_LINKS = [
   { href: '#hero', label: 'Início' },
   { href: '#quem-somos', label: 'A gente' },
-  { href: '#gestao', label: 'Planos' },
+  { href: '#gestao', label: 'Pacotes' },
   { href: '#diagnostico', label: 'Diagnóstico' },
-  { href: '#producao', label: 'Portfólio' },
+  ...(SITE_FEATURES.showVideos
+    ? [{ href: '#producao', label: 'Portfólio' }]
+    : [{ href: '#servicos-intro', label: 'Bastidores' }]),
   { href: '#contato', label: 'Vamos conversar', isCta: true },
 ];
 
@@ -166,22 +172,18 @@ export const PLANS = [
 export const INDIVIDUAL_SERVICES = [
   {
     name: 'Edição de vídeo',
-    price: 'R$ 150,00',
     serviceKey: 'Serviços Individuais',
   },
   {
     name: 'Criação de card',
-    price: 'R$ 60,00',
     serviceKey: 'Serviços Individuais',
   },
   {
     name: 'Pacote 4 vídeos (Reels / TikTok)',
-    price: 'R$ 500,00',
     serviceKey: 'Serviços Individuais',
   },
   {
     name: 'Calendário estratégico',
-    price: 'R$ 400,00',
     serviceKey: 'Calendário Estratégico',
   },
 ];
@@ -255,7 +257,7 @@ export const SERVICE_OPTIONS = [
   { value: 'Pacote Movimento', label: 'Pacote Movimento (a partir de R$ 600/mês)' },
   { value: 'Pacote Conecta', label: 'Pacote Conecta (a partir de R$ 800/mês)' },
   { value: 'Pacote Crescimento', label: 'Pacote Crescimento (a partir de R$ 1.500/mês)' },
-  { value: 'Calendário Estratégico', label: 'Calendário Estratégico Avulso (R$ 400,00)' },
+  { value: 'Calendário Estratégico', label: 'Calendário Estratégico Avulso' },
   { value: 'Cobertura de Eventos', label: 'Cobertura de Eventos' },
   { value: 'Serviços Individuais', label: 'Serviços Individuais (Vídeo / Card / 4 Reels)' },
 ];

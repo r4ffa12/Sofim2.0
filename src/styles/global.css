@@ -1216,17 +1216,20 @@ a {
 }
 
 .extra-item-name {
-  font-size: 0.84rem;
-  font-weight: 500;
+  font-size: 0.86rem;
+  font-weight: 600;
   color: var(--color-graphite);
   line-height: 1.4;
 }
 
-.extra-item-price {
-  font-size: 1.15rem;
-  font-weight: 700;
+.extra-item-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--color-coffee);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.3px;
 }
 
 /* --- Seção 5: Como Pensamos Conteúdo (Grafite #3A3836 — Página 3 do Manual) --- */
@@ -2018,8 +2021,7 @@ a {
     padding: 14px 16px;
   }
 
-  .extra-item-price {
-    font-size: 1.02rem;
+  .extra-item-cta {
     white-space: nowrap;
   }
 

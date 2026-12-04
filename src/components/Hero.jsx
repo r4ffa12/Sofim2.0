@@ -1,5 +1,5 @@
 import { ArrowDown } from 'lucide-react';
-import { HERO_DATA } from '../data/content';
+import { HERO_DATA, SITE_FEATURES } from '../data/content';
 import { DiamondDivider, EightPointStar, FourPointStar } from './BrandElements';
 
 export function Hero() {
@@ -25,8 +25,11 @@ export function Hero() {
           <a href="#contato" className="btn btn-light">
             {HERO_DATA.primaryCta}
           </a>
-          <a href="#producao" className="portfolio-btn portfolio-btn-light">
-            {HERO_DATA.secondaryCta}
+          <a
+            href={SITE_FEATURES.showVideos ? '#producao' : '#gestao'}
+            className="portfolio-btn portfolio-btn-light"
+          >
+            {SITE_FEATURES.showVideos ? HERO_DATA.secondaryCta : 'Conhecer pacotes'}
           </a>
         </div>
       </div>
