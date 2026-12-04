@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import MarqueeSofiM from './components/MarqueeSofiM';
+import ApresentacaoFundadoras from './components/ApresentacaoFundadoras';
 import { BrandManifesto } from './components/BrandManifesto';
-import { AboutUs } from './components/AboutUs';
-import { MoodboardFeed } from './components/MoodboardFeed';
 import { BehindTheScenes } from './components/BehindTheScenes';
 import { Services } from './components/Services';
 import { StrategyPillars } from './components/StrategyPillars';
+import DiagnosticoSofiM from './components/DiagnosticoSofiM';
 import { VideoPortfolio } from './components/VideoPortfolio';
 import { EventCoverage } from './components/EventCoverage';
 import { ClosingBanner } from './components/ClosingBanner';
@@ -40,12 +41,13 @@ export default function App() {
 
       <main id="conteudo-principal">
         <Hero />
+        <MarqueeSofiM />
+        <ApresentacaoFundadoras fotoInicial="/imagem/s-e-m.jpg" />
         <BrandManifesto />
-        <AboutUs />
-        <MoodboardFeed />
         <BehindTheScenes />
         <Services onSelectService={handleSelectService} />
         <StrategyPillars />
+        <DiagnosticoSofiM onSelecionarPlano={handleSelectService} />
         <VideoPortfolio onSelectService={handleSelectService} />
         <EventCoverage onSelectService={handleSelectService} />
         <ClosingBanner />

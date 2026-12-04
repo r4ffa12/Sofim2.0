@@ -1,5 +1,5 @@
 export const CHRISTMAS_THEME = {
-  enabled: true, // Troque para false para desativar todo o tema natalino de uma vez
+  enabled: false, // Troque para true se quiser reativar o tema natalino
   ribbonText: 'Agenda de Natal & Fim de Ano aberta — Garanta seus Reels e coberturas de dezembro',
   ribbonCta: 'Reservar data',
 };
@@ -33,8 +33,8 @@ export function buildWhatsAppUrl(number, message) {
 export const NAV_LINKS = [
   { href: '#hero', label: 'Início' },
   { href: '#quem-somos', label: 'A gente' },
-  { href: '#moodboard', label: 'Nosso feed' },
   { href: '#gestao', label: 'Planos' },
+  { href: '#diagnostico', label: 'Diagnóstico' },
   { href: '#producao', label: 'Portfólio' },
   { href: '#contato', label: 'Vamos conversar', isCta: true },
 ];
@@ -45,51 +45,6 @@ export const MANIFESTO_DATA = {
   sansMark: 'Social Media',
   text: 'A SofiM nasceu para quem já faz um trabalho de excelência fora das telas e quer ser reconhecido por ele também no digital. Unimos estratégia, criatividade e posicionamento para transformar redes sociais em uma ferramenta real de crescimento, com conteúdos que geram conexão, autoridade e clientes. Cada marca que acompanhamos é tratada com cuidado, do primeiro roteiro ao resultado.',
 };
-
-export const MOODBOARD_POSTS = [
-  {
-    src: '/imagem/brand/mood-1.jpg',
-    alt: 'Bastidores criativos com notebook e café — Momentos do dia a dia que viram conteúdo',
-    topLine: 'Momentos do dia a dia',
-    scriptLine: 'que viram conteúdo',
-    tag: 'Rotina real',
-  },
-  {
-    src: '/imagem/brand/mood-2.jpg',
-    alt: 'Xícara de café espresso — Energia para finalmente gravar conteúdo',
-    topLine: 'Energia para',
-    scriptLine: 'finalmente gravar',
-    tag: 'Criatividade',
-  },
-  {
-    src: '/imagem/brand/mood-3.jpg',
-    alt: 'Sofia e Maria sorrindo juntas no espelho — Bastidores da SofiM',
-    topLine: '5 segredos que não',
-    scriptLine: 'contamos até agora…',
-    tag: 'Nós duas',
-  },
-  {
-    src: '/imagem/brand/mood-4.jpg',
-    alt: 'Sofia em reunião de alinhamento e estratégia pelo Google Meet',
-    topLine: 'Todo mundo passa',
-    scriptLine: 'pelas mesmas dúvidas',
-    tag: 'Briefing',
-  },
-  {
-    src: '/imagem/brand/mood-5.jpg',
-    alt: 'Mesa de trabalho de social media com luminária, vela e caderno de roteiros',
-    topLine: 'Nossos indispensáveis',
-    scriptLine: 'mesa de social media',
-    tag: 'Planejamento',
-  },
-  {
-    src: '/imagem/brand/mood-6.jpg',
-    alt: 'Maria e Sofia refletidas em espelho orgânico — Jornada da SofiM',
-    topLine: 'Se a gente tivesse desistido…',
-    scriptLine: 'não estaríamos aqui',
-    tag: 'Propósito',
-  },
-];
 
 export const CLOSING_BANNER_DATA = {
   image: '/imagem/brand/cta-pronto.jpg',
@@ -124,33 +79,6 @@ export const HERO_DATA = {
       description: 'Gravações no seu espaço e cobertura de eventos',
     },
   ],
-};
-
-export const FOUNDERS = {
-  maria: {
-    name: 'Maria',
-    role: 'Estratégia & Comunicação',
-    image: '/imagem/maria.jpg',
-    alt: 'Maria, cofundadora da SofiM Social Media',
-    bio: 'Formada em Ciências Biológicas e apaixonada por comunicação digital. Gosta de organizar ideias, ouvir a história de cada cliente e transformar tudo em conteúdo leve e claro.',
-  },
-  sofia: {
-    name: 'Sofia',
-    role: 'Criatividade & Olhar Visual',
-    image: '/imagem/sofia.jpg',
-    alt: 'Sofia, cofundadora da SofiM Social Media',
-    bio: 'Estudante de Biomedicina e entusiasta de marketing e empreendedorismo. Ama direção criativa, tendências de vídeo e descobrir o jeito mais autêntico de mostrar cada trabalho.',
-  },
-  story: {
-    eyebrow: 'Quem faz acontecer',
-    title: 'Primas, amigas e parceiras de criação',
-    paragraphs: [
-      'A SofiM não é uma agência distante cheia de intermediários — somos nós duas, Maria e Sofia, colocando a mão na massa junto com você.',
-      'Acreditamos que cada marca tem uma voz própria. Por isso, trabalhamos de perto: entendemos a sua rotina, planejamos com método e criamos conteúdos leves, bonitos e que têm a sua cara.',
-    ],
-    highlight:
-      'Você foca no que ama fazer pelo seu cliente, e a gente cuida para que o seu perfil mostre todo o valor do seu trabalho.',
-  },
 };
 
 export const BASTIDORES_PHOTOS = [
@@ -318,6 +246,7 @@ export const SERVICE_OPTIONS = [
   { value: 'Calendário Estratégico', label: 'Calendário Estratégico de Conteúdo' },
   { value: 'Pacote Completo', label: 'Gestão de Redes — Pacote Completo' },
   { value: 'Pacote Intermediário', label: 'Gestão de Redes — Pacote Intermediário' },
+  { value: 'Gestão Full + Produção Audiovisual', label: 'Gestão Full + Produção Audiovisual' },
   { value: 'Cobertura de Eventos', label: 'Cobertura de Eventos' },
   { value: 'Serviços Individuais', label: 'Serviços Avulsos (Reels / Cards)' },
 ];

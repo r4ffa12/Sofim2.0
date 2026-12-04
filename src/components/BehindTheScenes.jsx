@@ -4,7 +4,7 @@ import { DiamondDivider, EightPointStar, FourPointStar } from './BrandElements';
 
 export function BehindTheScenes() {
   return (
-    <section id="servicos-intro" className="section pattern-bg">
+    <section id="servicos-intro" className="section section-beige">
       <div className="container servicos-intro-container">
         <div className="image-collage animate-on-scroll image-slide-left">
           <FourPointStar size={34} className="collage-star-top" />

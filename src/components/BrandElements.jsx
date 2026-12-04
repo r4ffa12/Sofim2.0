@@ -47,60 +47,6 @@ export function EightPointStar({ size = 22, className = '' }) {
   );
 }
 
-/* Círculo fino editorial (Página 5 do Manual) */
-export function ThinCircle({ size = 76, className = '' }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 80 80"
-      fill="none"
-      className={`brand-thin-circle ${className}`.trim()}
-      aria-hidden="true"
-    >
-      <circle cx="40" cy="40" r="37" stroke="currentColor" strokeWidth="1.25" />
-    </svg>
-  );
-}
-
-/* Cursor estilizado (Página 5 do Manual) */
-export function EditorialCursor({ size = 24, className = '' }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      className={`brand-cursor ${className}`.trim()}
-      aria-hidden="true"
-    >
-      <path
-        d="M7 5L25 13.2L16.8 16.4L13.6 24.6L7 5Z"
-        fill="#F7F5F1"
-        stroke="#3A3836"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/* Pena em aquarela oficial extraída da Página 7 do Manual */
-export function BrandFeather({ className = '' }) {
-  return (
-    <img
-      src="/imagem/brand/pena.png"
-      alt=""
-      width="160"
-      height="489"
-      loading="lazy"
-      decoding="async"
-      aria-hidden="true"
-      className={`brand-feather ${className}`.trim()}
-    />
-  );
-}
-
 /* Selo oficial SOCIAL MEDIA / SofiM (Página 5 do Manual — com Optima/Marcellus) */
 export function SofimSeal({ light = false, className = '' }) {
   const color = light ? '#F7F5F1' : '#56402F';

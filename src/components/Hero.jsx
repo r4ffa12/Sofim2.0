@@ -11,14 +11,6 @@ const HIGHLIGHT_ICONS = {
 export function Hero() {
   return (
     <section id="hero" className="section hero-brand-2027">
-      <div className="hero-texture" aria-hidden="true" />
-
-      <div className="hero-editorial-frame" aria-hidden="true">
-        <span>SOFIM SOCIAL MEDIA</span>
-        <span className="hero-frame-line" />
-        <span>SOFIA &amp; MARIA</span>
-      </div>
-
       <div className="hero-content">
         <p className="hero-script-kicker">
           <FourPointStar size={16} className="hero-star-left" />
@@ -63,9 +55,9 @@ export function Hero() {
       </div>
 
       <a
-        href="#manifesto"
+        href="#quem-somos"
         className="next-section-arrow next-arrow-light"
-        aria-label="Rolar para conhecer nosso propósito"
+        aria-label="Rolar para conhecer a Maria e a Sofia"
       >
         <ArrowDown size={19} aria-hidden="true" />
       </a>

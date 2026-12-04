@@ -116,7 +116,7 @@ export function StrategyPillars() {
         <span className="signature animate-on-scroll">{BRAND.handle}</span>
       </div>
 
-      <a href="#producao" className="next-section-arrow next-arrow-light" aria-label="Rolar para o portfólio de vídeos">
+      <a href="#diagnostico" className="next-section-arrow next-arrow-light" aria-label="Rolar para o diagnóstico rápido do seu perfil">
         <ArrowDown size={20} aria-hidden="true" />
       </a>
     </section>

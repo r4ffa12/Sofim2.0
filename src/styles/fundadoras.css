@@ -1,0 +1,491 @@
+/* ==========================================================================
+   Apresentação das Fundadoras — Sofia Fraife & Maria Dias
+   Composição: Balão Sofia (Esq.) + Arco Central + Balão Maria (Dir.)
+   ========================================================================== */
+
+.fundadoras-section {
+  background-color: #f7f5f1;
+  background-image: radial-gradient(rgba(86, 64, 47, 0.055) 1px, transparent 0);
+  background-size: 22px 22px;
+  color: #3a3836;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.fundadoras-wrapper {
+  width: min(92%, 1240px);
+  margin: 0 auto;
+}
+
+/* --- Cabeçalho Centralizado --- */
+.fundadoras-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 58px;
+}
+
+.fundadoras-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #5e544b;
+  margin-bottom: 8px;
+}
+
+.fundadoras-script-title {
+  font-family: 'Alex Brush', 'Great Vibes', cursive;
+  font-size: clamp(2.65rem, 5.2vw, 3.9rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: #56402f;
+  margin-bottom: 12px;
+  padding: 0.04em 0.18em;
+  letter-spacing: 0;
+}
+
+.fundadoras-subtitle {
+  font-size: clamp(0.9rem, 1.35vw, 0.98rem);
+  color: #5e544b;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* --- Grid 12 Colunas Desktop --- */
+.fundadoras-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px;
+  align-items: center;
+}
+
+/* --- Balões (Sofia & Maria) --- */
+.founder-bubble {
+  grid-column: span 4;
+  position: relative;
+  padding: 28px 26px;
+  text-align: left;
+  box-shadow: 0 16px 40px rgba(86, 64, 47, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.founder-bubble:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(86, 64, 47, 0.11);
+}
+
+.bubble-sofia {
+  order: 1;
+  background-color: #ffffff;
+  border: 1px solid rgba(184, 164, 143, 0.52);
+  border-radius: 30px 6px 30px 30px;
+}
+
+.bubble-maria {
+  order: 3;
+  background-color: #ede6d8;
+  border: 1px solid rgba(184, 164, 143, 0.65);
+  border-radius: 6px 30px 30px 30px;
+}
+
+/* Pontas dos balões apontando para a foto central */
+.bubble-tail {
+  position: absolute;
+  top: 46px;
+  width: 22px;
+  height: 22px;
+  transform: rotate(45deg);
+}
+
+.tail-right {
+  right: -12px;
+  background-color: #ffffff;
+  border-top: 1px solid rgba(184, 164, 143, 0.52);
+  border-right: 1px solid rgba(184, 164, 143, 0.52);
+}
+
+.tail-left {
+  left: -12px;
+  background-color: #ede6d8;
+  border-bottom: 1px solid rgba(184, 164, 143, 0.65);
+  border-left: 1px solid rgba(184, 164, 143, 0.65);
+}
+
+.bubble-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.bubble-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.badge-light {
+  background-color: #ede6d8;
+  color: #56402f;
+}
+
+.badge-coffee {
+  background-color: #56402f;
+  color: #f7f5f1;
+}
+
+.badge-star {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.badge-star-light {
+  color: #ede6d8;
+}
+
+.bubble-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #56402f;
+  transition: opacity 0.2s ease;
+}
+
+.bubble-handle:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+.founder-ig-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.bubble-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #3a3836;
+  margin-bottom: 4px;
+}
+
+.bubble-role {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #5e544b;
+  margin-bottom: 16px;
+}
+
+.bubble-quote {
+  font-size: 0.84rem;
+  font-style: italic;
+  color: #56402f;
+  background-color: #f7f5f1;
+  border-radius: 16px;
+  padding: 15px 16px;
+  border-left: 2.5px solid #56402f;
+  margin: 0 0 16px;
+  line-height: 1.62;
+}
+
+.bubble-bio {
+  font-size: 0.84rem;
+  color: #3a3836;
+  line-height: 1.66;
+  margin: 0;
+}
+
+/* --- Centro: Arco Arquitetônico Oficial --- */
+.fundadoras-center {
+  grid-column: span 4;
+  order: 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.arch-deco-star {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  width: 26px;
+  height: 26px;
+  color: #56402f;
+  z-index: 5;
+  animation: gentlePulse 3s ease-in-out infinite;
+}
+
+.arch-deco-burst {
+  position: absolute;
+  top: 56px;
+  left: 10px;
+  width: 20px;
+  height: 20px;
+  color: #b8a48f;
+  z-index: 5;
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
+
+.arch-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+}
+
+.arch-outer-outline {
+  position: absolute;
+  inset: -10px;
+  border-radius: 210px 210px 10px 10px;
+  border: 1px solid rgba(86, 64, 47, 0.42);
+  pointer-events: none;
+}
+
+.arch-photo-box {
+  position: relative;
+  border-radius: 200px 200px 8px 8px;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  box-shadow: 0 24px 60px rgba(86, 64, 47, 0.16);
+  background-color: #ede6d8;
+  aspect-ratio: 4 / 5;
+}
+
+.arch-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  transition: transform 0.65s ease;
+}
+
+.arch-photo-box:hover img {
+  transform: scale(1.04);
+}
+
+.arch-pills {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.arch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(58, 56, 54, 0.12);
+  white-space: nowrap;
+}
+
+.pill-sofia {
+  background-color: #3a3836;
+  color: #f7f5f1;
+}
+
+.pill-maria {
+  background-color: #56402f;
+  color: #f7f5f1;
+}
+
+.pill-pointer {
+  width: 14px;
+  height: 14px;
+  margin-left: -2px;
+  flex-shrink: 0;
+}
+
+.pill-star {
+  width: 12px;
+  height: 12px;
+  color: #ede6d8;
+  flex-shrink: 0;
+}
+
+/* --- Faixa Inferior de Sinergia + CTA --- */
+.synergy-bar {
+  margin-top: 48px;
+  background-color: #ffffff;
+  border: 1px solid rgba(184, 164, 143, 0.45);
+  border-radius: 24px;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 8px 24px rgba(86, 64, 47, 0.05);
+}
+
+.synergy-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.synergy-star {
+  width: 20px;
+  height: 20px;
+  color: #56402f;
+  flex-shrink: 0;
+}
+
+.synergy-copy p {
+  font-size: 0.88rem;
+  color: #56402f;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.synergy-copy strong {
+  color: #3a3836;
+  font-weight: 600;
+}
+
+.synergy-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  background-color: #3a3836;
+  color: #f7f5f1;
+  padding: 13px 24px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.synergy-cta:hover {
+  background-color: #56402f;
+  color: #f7f5f1;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Responsividade — iPad & Tablets (<= 1100px)
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .fundadoras-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .fundadoras-center {
+    grid-column: 1 / -1;
+    order: 1;
+    margin-bottom: 12px;
+  }
+
+  .arch-stage {
+    max-width: 340px;
+  }
+
+  .bubble-sofia {
+    grid-column: span 1;
+    order: 2;
+    border-radius: 26px;
+  }
+
+  .bubble-maria {
+    grid-column: span 1;
+    order: 3;
+    border-radius: 26px;
+  }
+
+  .bubble-tail {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Responsividade — Smartphone (<= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .fundadoras-header {
+    margin-bottom: 40px;
+  }
+
+  .fundadoras-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .arch-stage {
+    max-width: 295px;
+  }
+
+  .arch-deco-star {
+    right: 6px;
+  }
+
+  .arch-deco-burst {
+    left: 2px;
+  }
+
+  .arch-pill {
+    font-size: 0.66rem;
+    padding: 6px 11px;
+  }
+
+  .founder-bubble {
+    padding: 22px 20px;
+  }
+
+  .synergy-bar {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 20px;
+    margin-top: 34px;
+  }
+
+  .synergy-copy {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .synergy-star {
+    display: none;
+  }
+
+  .synergy-cta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-deco-star {
+    animation: none;
+  }
+}

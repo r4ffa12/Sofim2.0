@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Instagram, Mail, MessageCircle, Send } from 'lucide-react';
 import { BRAND, SERVICE_OPTIONS, buildWhatsAppUrl } from '../data/content';
-import { BrandFeather, DiamondDivider } from './BrandElements';
+import { DiamondDivider } from './BrandElements';
 
 function formatPhone(value) {
   const digits = value.replace(/\D/g, '').slice(0, 11);
@@ -108,9 +108,7 @@ export function ContactSection({ selectedService, onServiceChange, focusSignal }
   );
 
   return (
-    <section id="contato" className="section pattern-bg">
-      <BrandFeather className="feather-contact" />
-
+    <section id="contato" className="section section-beige">
       <div className="container">
         <div className="contato-airy-grid animate-on-scroll">
           {/* Coluna Esquerda: Arco Editorial + Grid 2x2 de Canais Leves */}
