@@ -921,7 +921,7 @@ a {
 
 .venn-diagram {
   display: grid;
-  grid-template-columns: 1fr 0.92fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   width: 100%;
   margin-top: 18px;
@@ -957,7 +957,8 @@ a {
 
 .venn-center h3 {
   color: var(--color-bg-light);
-  font-size: 1.95rem;
+  font-size: clamp(1.5rem, 2.1vw, 1.95rem);
+  white-space: nowrap;
   margin-bottom: 16px;
 }
 
@@ -1310,43 +1311,41 @@ a {
 }
 
 /* ==========================================================================
-   Responsividade — Tablet (<= 1024px)
+   Responsividade — iPad Pro, Tablets Grandes & Laptops Compactos (<= 1180px)
    ========================================================================== */
-@media (max-width: 1024px) {
-  .menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+@media (max-width: 1180px) {
+  .section {
+    padding: 88px 24px 96px;
   }
 
   .main-nav ul {
-    display: none;
-    flex-direction: column;
-    align-items: flex-end;
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 5%;
-    background-color: rgba(255, 255, 255, 0.98);
-    border-radius: 18px;
-    box-shadow: var(--shadow-medium);
-    padding: 18px 24px;
-    min-width: 225px;
+    gap: 16px;
+  }
+
+  .main-nav ul li a {
+    font-size: 0.82rem;
+  }
+
+  .hero-pillars {
     gap: 14px;
-    border: 1px solid var(--color-border);
   }
 
-  .main-nav ul.active {
-    display: flex;
+  .hero-pillar-card {
+    padding: 16px;
   }
 
+  /* Quem Somos no iPad: texto em cima + Maria e Sofia lado a lado */
   .quem-somos-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 28px;
-    max-width: 560px;
+    max-width: 820px;
   }
 
   .quem-somos-container .text-col {
+    grid-column: 1 / -1;
     grid-row: 1;
+    max-width: 660px;
+    margin: 0 auto;
     padding: 0;
   }
 
@@ -1355,7 +1354,7 @@ a {
   }
 
   .quem-somos-container .col-sofia {
-    grid-row: 3;
+    grid-row: 2;
   }
 
   .servicos-intro-container {
@@ -1366,7 +1365,7 @@ a {
   .servicos-intro-container .text-col {
     text-align: center;
     grid-row: 1;
-    max-width: 600px;
+    max-width: 620px;
     margin: 0 auto;
   }
 
@@ -1376,15 +1375,16 @@ a {
     margin: 0 auto;
   }
 
+  /* Abas com autoplay no iPad Pro, tablets e celulares (evita cards espremidos) */
   .pillars-tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
-    max-width: 460px;
-    margin: 0 auto 20px;
+    max-width: 540px;
+    margin: 0 auto 22px;
     padding: 5px;
     border-radius: var(--border-radius-button);
-    background-color: rgba(255, 255, 255, 0.85);
+    background-color: rgba(255, 255, 255, 0.88);
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-subtle);
   }
@@ -1396,9 +1396,9 @@ a {
     background: transparent;
     color: var(--color-text-faded);
     font-family: var(--font-sans);
-    font-size: 0.84rem;
+    font-size: 0.88rem;
     font-weight: 600;
-    padding: 10px 8px;
+    padding: 11px 10px;
     border-radius: var(--border-radius-button);
     cursor: pointer;
     transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
@@ -1437,7 +1437,7 @@ a {
 
   .venn-diagram {
     display: block;
-    max-width: 460px;
+    max-width: 540px;
     margin: 0 auto;
   }
 
@@ -1450,7 +1450,7 @@ a {
   .venn-center.is-tab-active {
     display: flex;
     width: 100%;
-    min-height: 280px;
+    min-height: 290px;
     animation: tabFadeIn 0.28s ease-out;
   }
 
@@ -1462,6 +1462,8 @@ a {
   .eventos-container .text-col {
     order: 1;
     text-align: center;
+    max-width: 620px;
+    margin: 0 auto;
   }
 
   .eventos-container .text-col ul {
@@ -1473,16 +1475,80 @@ a {
     order: 2;
   }
 
+  /* Contato no iPad: foto editorial larga em cima + contatos e formulário lado a lado */
+  .contato-container {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 36px;
+    max-width: 860px;
+    align-items: start;
+  }
+
+  .contato-image-col {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    max-height: 380px;
+    border-radius: 26px;
+  }
+
+  .contato-image-col img {
+    object-position: center 22%;
+  }
+
+  .contato-text-col {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   Responsividade — Tablet Retrato (<= 960px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .main-nav ul {
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 5%;
+    background-color: rgba(255, 255, 255, 0.98);
+    border-radius: 18px;
+    box-shadow: var(--shadow-medium);
+    padding: 18px 24px;
+    min-width: 225px;
+    gap: 14px;
+    border: 1px solid var(--color-border);
+  }
+
+  .main-nav ul.active {
+    display: flex;
+  }
+
+  .hero-pillars {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    gap: 12px;
+  }
+
+  .phone-mockup {
+    width: 240px;
+    height: 445px;
+  }
+
   .contato-container {
     grid-template-columns: 1fr;
-    gap: 38px;
     max-width: 560px;
   }
 
   .contato-image-col {
     aspect-ratio: 4 / 3;
-    max-height: 380px;
-    border-radius: 24px;
+    max-height: 360px;
   }
 
   .contato-text-col {
@@ -1504,7 +1570,7 @@ a {
   }
 
   .section {
-    padding: 72px 16px;
+    padding: 72px 16px 88px;
   }
 
   #hero {
@@ -1524,13 +1590,21 @@ a {
     max-width: 320px;
   }
 
-  .hero-pillars {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
   .hero-pillar-card {
     padding: 15px 16px;
+  }
+
+  .quem-somos-container {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+
+  .quem-somos-container .col-maria {
+    grid-row: 2;
+  }
+
+  .quem-somos-container .col-sofia {
+    grid-row: 3;
   }
 
   /* Grid 2x2 limpo no mobile (sem sobreposição em telas 320px-390px) */
@@ -1588,6 +1662,11 @@ a {
   .inline-list li:not(:last-child)::after {
     content: '';
     margin: 0;
+  }
+
+  .pillars-tabs,
+  .venn-diagram {
+    max-width: 100%;
   }
 
   .pillar-tab {
