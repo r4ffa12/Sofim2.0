@@ -200,7 +200,7 @@ export default function ApresentacaoFundadoras({
         </div>
       </div>
 
-      <a href="#manifesto" className="next-section-arrow" aria-label="Rolar para nosso propósito">
+      <a href="#servicos-intro" className="next-section-arrow" aria-label="Rolar para bastidores">
         <ArrowDown size={19} aria-hidden="true" />
       </a>
     </section>

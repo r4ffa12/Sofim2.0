@@ -179,12 +179,6 @@
   background: linear-gradient(135deg, var(--xmas-berry) 0%, #7c2121 100%);
 }
 
-.christmas-mode .hero-pillar-icon {
-  background-color: rgba(230, 216, 199, 0.18);
-  color: var(--xmas-champagne);
-  border-color: rgba(246, 223, 173, 0.4);
-}
-
 .christmas-mode #main-footer {
   background: linear-gradient(180deg, #3a3836 0%, #2b2927 100%);
   border-top: 3px solid var(--xmas-gold);

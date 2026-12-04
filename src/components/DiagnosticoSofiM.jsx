@@ -47,24 +47,24 @@ const RESULTADOS = {
     titulo: 'Perfil no Improviso',
     descricao:
       'Você já entrega um trabalho excelente fora das telas, mas a falta de constância e clareza faz com que o público não perceba o real valor da sua marca no digital.',
-    recomendacao: 'Estratégia Digital + Planejamento Editorial',
-    planoSugerido: 'Calendário Estratégico',
+    recomendacao: 'Pacote Movimento — Para começar no digital (a partir de R$ 600/mês)',
+    planoSugerido: 'Pacote Movimento',
   },
   intermediario: {
     badge: 'NÍVEL 2 • CONSTRUÇÃO DE AUTORIDADE',
     titulo: 'Potencial Reprimido',
     descricao:
       'Você já se movimenta nas redes, mas sem um funil de conteúdo intencional e identidade alinhada, acaba gastando energia sem converter atenção em vendas.',
-    recomendacao: 'Gestão Completa de Redes Sociais',
-    planoSugerido: 'Pacote Completo',
+    recomendacao: 'Pacote Conecta — Presença com estratégia (a partir de R$ 800/mês)',
+    planoSugerido: 'Pacote Conecta',
   },
   avancado: {
     badge: 'NÍVEL 3 • ESCALA E POSICIONAMENTO',
     titulo: 'Pronto para Escalar',
     descricao:
       'Sua base já existe e há consistência. O próximo passo é refinar a narrativa, elevar a estética audiovisual e transformar autoridade em demanda previsível.',
-    recomendacao: 'Gestão Full + Produção Audiovisual',
-    planoSugerido: 'Gestão Full + Produção Audiovisual',
+    recomendacao: 'Pacote Crescimento — Gestão completa (a partir de R$ 1.500/mês)',
+    planoSugerido: 'Pacote Crescimento',
   },
 };
 

@@ -1,12 +1,6 @@
-import { ArrowDown, HeartHandshake, Sparkles, Video } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { HERO_DATA } from '../data/content';
 import { DiamondDivider, EightPointStar, FourPointStar } from './BrandElements';
-
-const HIGHLIGHT_ICONS = {
-  heart: HeartHandshake,
-  sparkles: Sparkles,
-  video: Video,
-};
 
 export function Hero() {
   return (
@@ -35,29 +29,12 @@ export function Hero() {
             {HERO_DATA.secondaryCta}
           </a>
         </div>
-
-        <ul className="hero-pillars" aria-label="Diferenciais do nosso trabalho">
-          {HERO_DATA.highlights.map((item) => {
-            const Icon = HIGHLIGHT_ICONS[item.icon] || Sparkles;
-            return (
-              <li key={item.title} className="hero-pillar-card">
-                <span className="hero-pillar-icon" aria-hidden="true">
-                  <Icon size={18} strokeWidth={1.85} />
-                </span>
-                <div className="hero-pillar-text">
-                  <strong>{item.title}</strong>
-                  <span>{item.description}</span>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
       </div>
 
       <a
         href="#quem-somos"
         className="next-section-arrow next-arrow-light"
-        aria-label="Rolar para conhecer a Maria e a Sofia"
+        aria-label="Rolar para conhecer a Sofia e a Maria"
       >
         <ArrowDown size={19} aria-hidden="true" />
       </a>

@@ -3,7 +3,6 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import MarqueeSofiM from './components/MarqueeSofiM';
 import ApresentacaoFundadoras from './components/ApresentacaoFundadoras';
-import { BrandManifesto } from './components/BrandManifesto';
 import { BehindTheScenes } from './components/BehindTheScenes';
 import { Services } from './components/Services';
 import { StrategyPillars } from './components/StrategyPillars';
@@ -20,7 +19,7 @@ import { useScrollReveal } from './hooks/useReveal';
 import './styles/christmas.css';
 
 export default function App() {
-  const [selectedService, setSelectedService] = useState('Calendário Estratégico');
+  const [selectedService, setSelectedService] = useState('Pacote Conecta');
   const [focusSignal, setFocusSignal] = useState(0);
 
   useScrollReveal();
@@ -43,7 +42,6 @@ export default function App() {
         <Hero />
         <MarqueeSofiM />
         <ApresentacaoFundadoras fotoInicial="/imagem/s-e-m.jpg" />
-        <BrandManifesto />
         <BehindTheScenes />
         <Services onSelectService={handleSelectService} />
         <StrategyPillars />

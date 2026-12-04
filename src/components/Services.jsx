@@ -1,116 +1,164 @@
-import { ArrowDown, ArrowRight, Check, Sparkles } from 'lucide-react';
-import {
-  BRAND,
-  FEATURED_SERVICE,
-  INDIVIDUAL_SERVICES,
-  PACKAGES,
-  buildWhatsAppUrl,
-} from '../data/content';
+import { useState } from 'react';
+import { ArrowDown, ArrowRight, Check, Compass, Gift, Sparkles, Video } from 'lucide-react';
+import { INDIVIDUAL_SERVICES, PLANS } from '../data/content';
 import { DiamondDivider, FourPointStar } from './BrandElements';
 
+const PLAN_ICONS = {
+  compass: Compass,
+  video: Video,
+  sparkles: Sparkles,
+};
+
 export function Services({ onSelectService }) {
-  const calendarWhatsApp = buildWhatsAppUrl(
-    BRAND.contacts.maria.whatsappNumber,
-    'Oi Maria e Sofia! Quero saber mais sobre o Calendário Estratégico da SofiM.'
-  );
+  const [billingMode, setBillingMode] = useState('fidelity'); // 'fidelity' | 'no-fidelity'
+  const isFidelity = billingMode === 'fidelity';
 
   return (
     <section id="gestao" className="section">
       <div className="container gestao-container">
         <span className="section-eyebrow animate-on-scroll">Como podemos caminhar juntas</span>
-        <h2 className="animate-on-scroll">Nossos serviços &amp; planos</h2>
+        <h2 className="animate-on-scroll">Nossos pacotes</h2>
+        <p className="section-script-sub animate-on-scroll">
+          escolha o formato ideal para o momento da sua marca
+        </p>
         <DiamondDivider />
 
-        <div className="service-highlight service-highlight-coffee animate-on-scroll">
-          <FourPointStar size={32} className="highlight-deco-star" />
-          <div className="highlight-header">
-            <h3>{FEATURED_SERVICE.title}</h3>
-            <span className="badge badge-sand">
-              <Sparkles size={13} aria-hidden="true" />
-              {FEATURED_SERVICE.badge}
-            </span>
-          </div>
+        {/* Toggle interativo Com Fidelidade / Sem Fidelidade */}
+        <div
+          className="billing-toggle"
+          role="group"
+          aria-label="Escolher modalidade de fidelidade"
+        >
+          <button
+            type="button"
+            className={`billing-btn ${isFidelity ? 'active' : ''}`.trim()}
+            aria-pressed={isFidelity}
+            onClick={() => setBillingMode('fidelity')}
+          >
+            <span>Com fidelidade</span>
+            <span className="billing-save-pill">Melhor valor</span>
+          </button>
+          <button
+            type="button"
+            className={`billing-btn ${!isFidelity ? 'active' : ''}`.trim()}
+            aria-pressed={!isFidelity}
+            onClick={() => setBillingMode('no-fidelity')}
+          >
+            <span>Sem fidelidade</span>
+          </button>
+        </div>
 
-          <p className="description">{FEATURED_SERVICE.description}</p>
+        {/* Grid 3 colunas: Movimento | Conecta | Crescimento (Destaque Marrom Café) */}
+        <div className="plans-grid animate-on-scroll">
+          {PLANS.map((plan) => {
+            const Icon = PLAN_ICONS[plan.icon] || Sparkles;
+            const mainPrice = isFidelity ? plan.priceFidelity : plan.priceNoFidelity;
+            const altPrice = isFidelity ? plan.priceNoFidelity : plan.priceFidelity;
+            const altLabel = isFidelity ? 'sem fidelidade' : 'com fidelidade';
 
-          <div className="highlight-grid">
-            {FEATURED_SERVICE.columns.map((column, colIdx) => (
-              <ul key={colIdx}>
-                {column.map((item) => (
-                  <li key={item}>
-                    <Sparkles size={14} className="list-icon" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
+            return (
+              <article
+                key={plan.id}
+                className={`plan-card ${plan.featured ? 'plan-card-featured' : ''}`.trim()}
+              >
+                {plan.featured && <FourPointStar size={26} className="plan-deco-star" />}
 
-          <div className="highlight-footer">
+                <div className="plan-top">
+                  <span className="plan-eyebrow">{plan.eyebrow}</span>
+                  {plan.badge ? (
+                    <span className="badge badge-sand">
+                      <Sparkles size={11} aria-hidden="true" />
+                      {plan.badge}
+                    </span>
+                  ) : (
+                    <span className="plan-icon" aria-hidden="true">
+                      <Icon size={18} strokeWidth={1.85} />
+                    </span>
+                  )}
+                </div>
+
+                <div className="plan-header">
+                  <h3>{plan.name}</h3>
+                  <p className="plan-tagline">{plan.tagline}</p>
+                </div>
+
+                {/* Bloco de Preço claro e transparente */}
+                <div className="plan-pricing">
+                  <div className="plan-price-row">
+                    <span className="plan-currency">R$</span>
+                    <strong className="plan-amount">{mainPrice}</strong>
+                    <span className="plan-period">,00 /mês</span>
+                  </div>
+                  <p className="plan-price-alt">
+                    {isFidelity ? (
+                      <>
+                        <span className="plan-savings">{plan.savings}</span>
+                        <span> &middot; ou R$ {altPrice},00 {altLabel}</span>
+                      </>
+                    ) : (
+                      <>Flexível &middot; ou R$ {altPrice},00 {altLabel}</>
+                    )}
+                  </p>
+                </div>
+
+                <ul className="plan-list">
+                  {plan.items.map((item) => (
+                    <li key={item}>
+                      <Check size={15} className="plan-check" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Destaque visual do Bônus exclusivo */}
+                <div className="plan-bonus">
+                  <Gift size={15} className="plan-bonus-icon" aria-hidden="true" />
+                  <span>
+                    <strong>Bônus:</strong> {plan.bonus}
+                  </span>
+                </div>
+
+                <a
+                  href="#contato"
+                  className={`btn ${plan.featured ? 'btn-light' : 'btn-outline'} plan-btn`.trim()}
+                  onClick={() => onSelectService(plan.serviceKey)}
+                >
+                  {plan.ctaLabel}
+                </a>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Bloco limpo de Serviços Individuais / Extras com preços */}
+        <div className="extras-box animate-on-scroll">
+          <div className="extras-header">
+            <div>
+              <span className="extras-eyebrow">Serviços individuais &amp; extras</span>
+              <h3>Prefere contratar algo avulso?</h3>
+            </div>
             <a
               href="#contato"
-              className="btn btn-light"
-              onClick={() => onSelectService(FEATURED_SERVICE.serviceKey)}
+              className="text-cta"
+              onClick={() => onSelectService('Serviços Individuais')}
             >
-              Quero o Calendário Estratégico
-            </a>
-            <a
-              href={calendarWhatsApp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-cta text-cta-light"
-            >
-              Tirar dúvidas no WhatsApp <ArrowRight size={16} aria-hidden="true" />
+              Pedir orçamento avulso <ArrowRight size={15} aria-hidden="true" />
             </a>
           </div>
-        </div>
 
-        <h3 className="subsection-title animate-on-scroll">Acompanhamento de Redes Sociais</h3>
-
-        <div className="packages-grid animate-on-scroll">
-          {PACKAGES.map((pkg) => (
-            <article
-              key={pkg.id}
-              className={`package-card ${pkg.featured ? 'featured' : ''}`.trim()}
-            >
-              {pkg.badge && <span className="badge featured-badge">{pkg.badge}</span>}
-              <div className="package-header">
-                <h4>{pkg.name}</h4>
-                <p className="package-tagline">{pkg.tagline}</p>
-              </div>
-              <ul>
-                {pkg.items.map((item) => (
-                  <li key={item}>
-                    <Check size={16} className="check-icon" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#contato"
-                className={`btn ${pkg.featured ? '' : 'btn-outline'} package-btn`.trim()}
-                onClick={() => onSelectService(pkg.serviceKey)}
-              >
-                {pkg.ctaLabel}
-              </a>
-            </article>
-          ))}
-        </div>
-
-        <div className="individual-services animate-on-scroll">
-          <h3>Precisa de algo pontual?</h3>
-          <ul className="inline-list">
+          <div className="extras-grid">
             {INDIVIDUAL_SERVICES.map((item) => (
-              <li key={item}>{item}</li>
+              <a
+                key={item.name}
+                href="#contato"
+                className="extra-item-card"
+                onClick={() => onSelectService(item.serviceKey)}
+              >
+                <span className="extra-item-name">{item.name}</span>
+                <strong className="extra-item-price">{item.price}</strong>
+              </a>
             ))}
-          </ul>
-          <a
-            href="#contato"
-            className="text-cta"
-            onClick={() => onSelectService('Serviços Individuais')}
-          >
-            Pedir um orçamento avulso <ArrowRight size={16} aria-hidden="true" />
-          </a>
+          </div>
         </div>
       </div>
 

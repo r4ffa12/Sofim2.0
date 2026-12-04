@@ -39,11 +39,14 @@ export const NAV_LINKS = [
   { href: '#contato', label: 'Vamos conversar', isCta: true },
 ];
 
-export const MANIFESTO_DATA = {
-  eyebrow: 'Nosso Propósito',
-  scriptMark: 'SofiM',
-  sansMark: 'Social Media',
-  text: 'A SofiM nasceu para quem já faz um trabalho de excelência fora das telas e quer ser reconhecido por ele também no digital. Unimos estratégia, criatividade e posicionamento para transformar redes sociais em uma ferramenta real de crescimento, com conteúdos que geram conexão, autoridade e clientes. Cada marca que acompanhamos é tratada com cuidado, do primeiro roteiro ao resultado.',
+export const HERO_DATA = {
+  scriptAccent: 'Presença digital com cuidado',
+  titleLine1: 'Excelência fora das telas,',
+  titleLine2: 'reconhecimento também no digital.',
+  subtitle:
+    'Estratégia, criatividade e posicionamento que transformam redes sociais em conexão, autoridade e clientes.',
+  primaryCta: 'Conversar com a gente',
+  secondaryCta: 'Ver nossos trabalhos',
 };
 
 export const CLOSING_BANNER_DATA = {
@@ -52,33 +55,6 @@ export const CLOSING_BANNER_DATA = {
   scriptTitle: 'Pronto para começar?',
   subtitle: 'Conte pra gente sobre a sua marca — vamos construir seu posicionamento digital de perto.',
   ctaLabel: 'Falar com a Maria e a Sofia',
-};
-
-export const HERO_DATA = {
-  scriptAccent: 'Presença digital com cuidado',
-  titleLine1: 'Excelência fora das telas,',
-  titleLine2: 'reconhecimento também no digital.',
-  subtitle:
-    'Unimos estratégia, criatividade e posicionamento para transformar redes sociais em uma ferramenta real de crescimento — feito de perto pela Maria e pela Sofia.',
-  primaryCta: 'Conversar com a gente',
-  secondaryCta: 'Ver nossos trabalhos',
-  highlights: [
-    {
-      icon: 'heart',
-      title: 'Feito por nós duas',
-      description: 'Atendimento próximo, direto com a Maria e a Sofia',
-    },
-    {
-      icon: 'sparkles',
-      title: 'Estratégia + Estética',
-      description: 'Calendário editorial, feed harmônico e Reels',
-    },
-    {
-      icon: 'video',
-      title: 'De perto na prática',
-      description: 'Gravações no seu espaço e cobertura de eventos',
-    },
-  ],
 };
 
 export const BASTIDORES_PHOTOS = [
@@ -116,65 +92,98 @@ export const BASTIDORES_PHOTOS = [
   },
 ];
 
-export const FEATURED_SERVICE = {
-  badge: 'Nosso xodó',
-  title: 'Calendário Estratégico de Conteúdo',
-  serviceKey: 'Calendário Estratégico',
-  description:
-    'Sabe quando você quer postar, mas trava sem saber o que falar? A gente monta o seu planejamento completo com leveza e propósito — para você ter constância, alcance e conteúdo que aproxima quem compra de você.',
-  columns: [
-    [
-      'Conversa e briefing profundo sobre você e seu público',
-      'Calendário semanal com temas pensados para o seu nicho',
-      'Datas comemorativas que realmente fazem sentido para a sua marca',
-      'Ganchos prontos + direcionamento claro do que gravar',
-    ],
-    [
-      'Roteiros práticos para Cards e Reels',
-      'Ideias de Stories naturais para o dia a dia',
-      'Criação de cards harmônicos (Canva / Instagram)',
-      'Edições para Reels e legendas que convidam à conversa',
-    ],
-  ],
-};
-
-export const PACKAGES = [
+export const PLANS = [
   {
-    id: 'intermediario',
-    name: 'Pacote Intermediário',
-    serviceKey: 'Pacote Intermediário',
-    tagline: 'Para manter o seu perfil ativo, bonito e com constância toda semana',
+    id: 'movimento',
+    icon: 'compass',
+    eyebrow: 'Para começar no digital',
+    name: 'Movimento',
+    serviceKey: 'Pacote Movimento',
+    tagline: 'Para quem quer começar e ainda não sabe por onde',
     featured: false,
+    priceFidelity: '600',
+    priceNoFidelity: '750',
+    savings: 'Economize R$ 150/mês',
     items: [
-      'Criação de 2 cards estratégicos por semana',
-      'Produção e edição de 2 vídeos (Reels) por semana',
-      'Padronização visual do perfil e destaques',
-      'Legendas pensadas para gerar engajamento',
+      'Briefing',
+      'Planejamento estratégico',
+      'Produção de 5 conteúdos',
+      'Suporte no WhatsApp',
     ],
-    ctaLabel: 'Quero saber mais desse pacote',
+    bonus: 'Padronização do perfil',
+    ctaLabel: 'Quero o Movimento',
   },
   {
-    id: 'completo',
-    name: 'Pacote Completo',
-    serviceKey: 'Pacote Completo',
-    badge: 'O mais escolhido',
-    tagline: 'Acompanhamento de perto com nós duas para acelerar alcance e resultados',
-    featured: true,
+    id: 'conecta',
+    icon: 'video',
+    eyebrow: 'Presença com estratégia',
+    name: 'Conecta',
+    serviceKey: 'Pacote Conecta',
+    tagline: 'Para ganhar segurança e afinidade com a gravação',
+    featured: false,
+    priceFidelity: '800',
+    priceNoFidelity: '1.000',
+    savings: 'Economize R$ 200/mês',
     items: [
-      'Criação recorrente de cards sob medida para o seu objetivo',
-      'Produção e edição recorrente de vídeos (Reels)',
-      'Acompanhamento estratégico de alcance e posicionamento',
-      'Padronização completa do perfil, bio e destaques',
-      'Contato direto com a Maria e a Sofia pelo WhatsApp',
+      'Briefing',
+      'Planejamento estratégico',
+      'Produção de 8 conteúdos',
+      'Padronização do perfil',
+      'Suporte no WhatsApp',
     ],
-    ctaLabel: 'Quero o Pacote Completo',
+    bonus: 'Estratégia de stories',
+    ctaLabel: 'Quero o Conecta',
+  },
+  {
+    id: 'crescimento',
+    icon: 'sparkles',
+    eyebrow: 'Gestão das redes sociais',
+    badge: 'Mais completo',
+    name: 'Crescimento',
+    serviceKey: 'Pacote Crescimento',
+    tagline: 'Gestão completa para escalar autoridade e resultados',
+    featured: true,
+    priceFidelity: '1.500',
+    priceNoFidelity: '1.750',
+    savings: 'Economize R$ 250/mês',
+    items: [
+      'Reunião introdutória de Onboarding',
+      'Briefing e estratégia completa do perfil',
+      'Calendário estratégico mensal',
+      'Produção de no mínimo 12 conteúdos',
+      'Site de aprovação de carrosséis',
+      'Padronização do perfil',
+      'Gestão e publicação no Instagram',
+      'Estratégia de stories',
+      'Análise mensal de métricas e relatório',
+      'Reuniões de alinhamento e suporte no WhatsApp',
+    ],
+    bonus: 'Automatização',
+    ctaLabel: 'Quero o Crescimento',
   },
 ];
 
 export const INDIVIDUAL_SERVICES = [
-  'Edição de vídeo avulsa',
-  'Criação de card / carrossel',
-  'Pacote de 4 vídeos para Reels ou TikTok',
+  {
+    name: 'Edição de vídeo',
+    price: 'R$ 150,00',
+    serviceKey: 'Serviços Individuais',
+  },
+  {
+    name: 'Criação de card',
+    price: 'R$ 60,00',
+    serviceKey: 'Serviços Individuais',
+  },
+  {
+    name: 'Pacote 4 vídeos (Reels / TikTok)',
+    price: 'R$ 500,00',
+    serviceKey: 'Serviços Individuais',
+  },
+  {
+    name: 'Calendário estratégico',
+    price: 'R$ 400,00',
+    serviceKey: 'Calendário Estratégico',
+  },
 ];
 
 export const STRATEGY_PILLARS = [
@@ -243,10 +252,10 @@ export const EVENTS_PORTFOLIO = [
 ];
 
 export const SERVICE_OPTIONS = [
-  { value: 'Calendário Estratégico', label: 'Calendário Estratégico de Conteúdo' },
-  { value: 'Pacote Completo', label: 'Gestão de Redes — Pacote Completo' },
-  { value: 'Pacote Intermediário', label: 'Gestão de Redes — Pacote Intermediário' },
-  { value: 'Gestão Full + Produção Audiovisual', label: 'Gestão Full + Produção Audiovisual' },
+  { value: 'Pacote Movimento', label: 'Pacote Movimento (a partir de R$ 600/mês)' },
+  { value: 'Pacote Conecta', label: 'Pacote Conecta (a partir de R$ 800/mês)' },
+  { value: 'Pacote Crescimento', label: 'Pacote Crescimento (a partir de R$ 1.500/mês)' },
+  { value: 'Calendário Estratégico', label: 'Calendário Estratégico Avulso (R$ 400,00)' },
   { value: 'Cobertura de Eventos', label: 'Cobertura de Eventos' },
-  { value: 'Serviços Individuais', label: 'Serviços Avulsos (Reels / Cards)' },
+  { value: 'Serviços Individuais', label: 'Serviços Individuais (Vídeo / Card / 4 Reels)' },
 ];
