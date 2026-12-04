@@ -1,5 +1,11 @@
-import { ArrowDown, Sparkles } from 'lucide-react';
+import { ArrowDown, HeartHandshake, Sparkles, Video } from 'lucide-react';
 import { HERO_DATA } from '../data/content';
+
+const HIGHLIGHT_ICONS = {
+  heart: HeartHandshake,
+  sparkles: Sparkles,
+  video: Video,
+};
 
 export function Hero() {
   return (
@@ -16,11 +22,6 @@ export function Hero() {
       </div>
 
       <div className="hero-content">
-        <span className="hero-eyebrow">
-          <Sparkles size={14} aria-hidden="true" />
-          {HERO_DATA.eyebrow}
-        </span>
-
         <h1>{HERO_DATA.title}</h1>
         <p className="hero-subtitle">{HERO_DATA.subtitle}</p>
 
@@ -33,10 +34,21 @@ export function Hero() {
           </a>
         </div>
 
-        <ul className="hero-proof" aria-label="Diferenciais do nosso trabalho">
-          {HERO_DATA.highlights.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
+        <ul className="hero-pillars" aria-label="Diferenciais do nosso trabalho">
+          {HERO_DATA.highlights.map((item) => {
+            const Icon = HIGHLIGHT_ICONS[item.icon] || Sparkles;
+            return (
+              <li key={item.title} className="hero-pillar-card">
+                <span className="hero-pillar-icon" aria-hidden="true">
+                  <Icon size={18} strokeWidth={1.9} />
+                </span>
+                <div className="hero-pillar-text">
+                  <strong>{item.title}</strong>
+                  <span>{item.description}</span>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
 

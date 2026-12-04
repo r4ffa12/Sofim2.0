@@ -10,7 +10,10 @@ import { EventCoverage } from './components/EventCoverage';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
+import { ChristmasDecor } from './components/ChristmasDecor';
+import { CHRISTMAS_THEME } from './data/content';
 import { useScrollReveal } from './hooks/useReveal';
+import './styles/christmas.css';
 
 export default function App() {
   const [selectedService, setSelectedService] = useState('Calendário Estratégico');
@@ -24,12 +27,13 @@ export default function App() {
   };
 
   return (
-    <>
+    <div className={CHRISTMAS_THEME.enabled ? 'christmas-mode' : undefined}>
       <a href="#conteudo-principal" className="skip-link">
         Pular para o conteúdo principal
       </a>
 
       <Header />
+      <ChristmasDecor onSelectService={handleSelectService} />
 
       <main id="conteudo-principal">
         <Hero />
@@ -48,6 +52,6 @@ export default function App() {
 
       <Footer />
       <WhatsAppFloat />
-    </>
+    </div>
   );
 }

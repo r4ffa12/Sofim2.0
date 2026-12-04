@@ -1,3 +1,9 @@
+export const CHRISTMAS_THEME = {
+  enabled: true, // Troque para false para desativar todo o tema natalino de uma vez
+  ribbonText: 'Agenda de Natal & Fim de Ano aberta — Garanta seus Reels e coberturas de dezembro',
+  ribbonCta: 'Reservar data',
+};
+
 export const BRAND = {
   name: 'SofiM',
   fullName: 'SofiM — Social Media por Sofia & Maria',
@@ -34,16 +40,27 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_DATA = {
-  eyebrow: 'Oi! Somos a Maria e a Sofia • Social Media feita de perto',
   title: 'A gente transforma o seu Instagram em um perfil vivo, bonito e que gera conexão real',
   subtitle:
     'Sem fórmulas engessadas nem atendimento distante: nós duas pensamos na estratégia, gravamos com você nos bastidores e cuidamos da sua presença digital com carinho, ritmo e constância.',
   primaryCta: 'Conversar com a gente',
   secondaryCta: 'Ver nossos trabalhos',
   highlights: [
-    'Atendimento direto com nós duas',
-    'Saúde, advocacia, gastronomia & negócios locais',
-    'Reels, calendário estratégico & eventos',
+    {
+      icon: 'heart',
+      title: 'Feito por nós duas',
+      description: 'Atendimento próximo, direto com a Maria e a Sofia',
+    },
+    {
+      icon: 'sparkles',
+      title: 'Estratégia + Estética',
+      description: 'Calendário editorial, feed harmônico e Reels',
+    },
+    {
+      icon: 'video',
+      title: 'De perto na prática',
+      description: 'Gravações no seu espaço e cobertura de eventos',
+    },
   ],
 };
 
@@ -174,6 +191,7 @@ export const STRATEGY_PILLARS = [
   {
     id: 'marca',
     type: 'circle',
+    tabLabel: 'Seu trabalho',
     title: 'O seu trabalho',
     items: [
       'Escutamos o que faz o seu serviço ou produto ser único de verdade.',
@@ -184,6 +202,7 @@ export const STRATEGY_PILLARS = [
   {
     id: 'conteudo',
     type: 'center',
+    tabLabel: 'Conteúdo',
     title: '← Conteúdo →',
     description:
       'É a ponte natural entre o cuidado que você coloca no seu trabalho e as pessoas que estão procurando exatamente por ele.',
@@ -191,6 +210,7 @@ export const STRATEGY_PILLARS = [
   {
     id: 'publico',
     type: 'circle',
+    tabLabel: 'Público',
     title: 'Quem te acompanha',
     items: [
       'Qual é a principal dúvida ou dor que essa pessoa quer resolver?',

@@ -1,93 +1,113 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { BRAND, STRATEGY_PILLARS } from '../data/content';
 
+const AUTO_SWITCH_MS = 5000;
+
 export function StrategyPillars() {
-  const carouselRef = useRef(null);
-  const scrollTimer = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef(null);
 
-  const scrollToCard = (index) => {
-    const container = carouselRef.current;
-    if (!container) return;
-    const card = container.children[index];
-    if (!card) return;
+  // Só alterna automaticamente quando a seção está visível na tela
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || !('IntersectionObserver' in window)) {
+      setIsInView(true);
+      return;
+    }
 
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  // Autoplay respeitando prefers-reduced-motion e parando ao clique do usuário
+  useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    card.scrollIntoView({
-      behavior: prefersReduced ? 'auto' : 'smooth',
-      block: 'nearest',
-      inline: 'center',
-    });
-    setActiveIndex(index);
-  };
+    if (!isAutoPlaying || !isInView || prefersReduced) return;
 
-  const handleScroll = () => {
-    window.clearTimeout(scrollTimer.current);
-    scrollTimer.current = window.setTimeout(() => {
-      const container = carouselRef.current;
-      if (!container) return;
-      const center = container.scrollLeft + container.clientWidth / 2;
-      let closestIdx = 0;
-      let smallestDist = Infinity;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % STRATEGY_PILLARS.length);
+    }, AUTO_SWITCH_MS);
 
-      Array.from(container.children).forEach((card, idx) => {
-        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-        const dist = Math.abs(center - cardCenter);
-        if (dist < smallestDist) {
-          smallestDist = dist;
-          closestIdx = idx;
-        }
-      });
+    return () => window.clearInterval(timer);
+  }, [isAutoPlaying, isInView]);
 
-      setActiveIndex(closestIdx);
-    }, 60);
+  const handleTabClick = (idx) => {
+    setIsAutoPlaying(false);
+    setActiveIndex(idx);
   };
 
   return (
-    <section id="importancia" className="section">
+    <section id="importancia" className="section" ref={sectionRef}>
       <div className="container">
         <span className="section-eyebrow animate-on-scroll">Nosso jeito de criar</span>
         <h2 className="animate-on-scroll">Por que o conteúdo autêntico conecta tanto</h2>
 
+        {/* Abas interativas (visíveis no tablet/celular) */}
         <div
-          ref={carouselRef}
-          className="venn-diagram animate-on-scroll"
-          tabIndex={0}
+          className="pillars-tabs"
+          role="tablist"
           aria-label="Pilares do conteúdo estratégico"
-          onScroll={handleScroll}
         >
-          {STRATEGY_PILLARS.map((pillar) => (
-            <div
-              key={pillar.id}
-              className={pillar.type === 'center' ? 'venn-center' : 'venn-circle'}
-            >
-              <h3>{pillar.title}</h3>
-              {pillar.description ? (
-                <p>{pillar.description}</p>
-              ) : (
-                <ul>
-                  {pillar.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
+          {STRATEGY_PILLARS.map((pillar, idx) => {
+            const isActive = activeIndex === idx;
+            return (
+              <button
+                key={pillar.id}
+                id={`pillar-tab-${pillar.id}`}
+                type="button"
+                role="tab"
+                className={`pillar-tab ${isActive ? 'active' : ''}`.trim()}
+                aria-selected={isActive}
+                aria-controls={`pillar-panel-${pillar.id}`}
+                onClick={() => handleTabClick(idx)}
+              >
+                <span className="pillar-tab-label">{pillar.tabLabel}</span>
+                {isActive && isAutoPlaying && isInView && (
+                  <span
+                    key={activeIndex}
+                    className="pillar-tab-progress"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="carousel-indicator" role="tablist" aria-label="Navegar entre os pilares">
-          {STRATEGY_PILLARS.map((pillar, idx) => (
-            <button
-              key={pillar.id}
-              type="button"
-              role="tab"
-              className={`carousel-dot ${activeIndex === idx ? 'active' : ''}`.trim()}
-              aria-label={`Ver card ${pillar.title}`}
-              aria-selected={activeIndex === idx}
-              onClick={() => scrollToCard(idx)}
-            />
-          ))}
+        {/* Cards: 3 colunas no desktop | 1 card completo por aba no mobile */}
+        <div className="venn-diagram animate-on-scroll">
+          {STRATEGY_PILLARS.map((pillar, idx) => {
+            const isActive = activeIndex === idx;
+            const baseClass = pillar.type === 'center' ? 'venn-center' : 'venn-circle';
+            return (
+              <div
+                key={pillar.id}
+                id={`pillar-panel-${pillar.id}`}
+                role="tabpanel"
+                aria-labelledby={`pillar-tab-${pillar.id}`}
+                className={`${baseClass} ${isActive ? 'is-tab-active' : 'is-tab-inactive'}`}
+              >
+                <h3>{pillar.title}</h3>
+                {pillar.description ? (
+                  <p>{pillar.description}</p>
+                ) : (
+                  <ul>
+                    {pillar.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         <span className="signature animate-on-scroll">{BRAND.handle}</span>
